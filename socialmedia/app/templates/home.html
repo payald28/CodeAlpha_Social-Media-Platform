@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Social Media</title>
+</head>
+<body>
+
+<h1>📱 Social Media Feed</h1>
+
+<a href="/add/">➕ Add Post</a>
+
+<hr>
+
+{% for post in posts %}
+<div style="border:1px solid black; padding:10px; margin:10px;">
+
+    <h3>{{ post.user.username }}</h3>
+    <p>{{ post.content }}</p>
+
+    <!-- LIKE BUTTON -->
+    <a href="/like/{{ post.id }}">❤️ Like</a>
+
+    <!-- COMMENT FORM -->
+    <form action="/comment/{{ post.id }}/" method="post">
+        {% csrf_token %}
+        <input type="text" name="text" placeholder="Write comment">
+        <button type="submit">Comment</button>
+    </form>
+
+    <!-- SHOW COMMENTS -->
+    <h4>Comments:</h4>
+    {% for comment in post.comment_set.all %}
+        <p>👉 {{ comment.user.username }}: {{ comment.text }}</p>
+    {% endfor %}
+
+</div>
+{% endfor %}
+
+</body>
+</html>

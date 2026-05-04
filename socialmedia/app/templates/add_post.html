@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Post</title>
+</head>
+<body>
+
+    <h2>Create New Post</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <textarea name="content" rows="4" cols="50" placeholder="Write something..."></textarea>
+        <br><br>
+        <button type="submit">Post</button>
+    </form>
+
+    <br>
+    <a href="/">⬅ Back to Home</a>
+
+</body>
+</html>
